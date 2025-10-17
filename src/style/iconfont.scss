@@ -1,0 +1,38 @@
+@font-face {
+  font-family: 'iconfont'; /* Project id 4688616 */
+  src: url('//at.alicdn.com/t/c/font_4688616_sgef793ytwf.woff2?t=1726730795631') format('woff2'),
+    url('//at.alicdn.com/t/c/font_4688616_sgef793ytwf.woff?t=1726730795631') format('woff'),
+    url('//at.alicdn.com/t/c/font_4688616_sgef793ytwf.ttf?t=1726730795631') format('truetype');
+}
+
+.iconfont {
+  font-family: 'iconfont' !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-right:before {
+  content: '\e642';
+}
+
+.icon-left:before {
+  content: '\e65c';
+}
+
+.icon-caidanzhedie:before {
+  content: '\e6ac';
+}
+
+.icon-caidandakai:before {
+  content: '\e6ad';
+}
+
+.icon-close:before {
+  content: '\e60f';
+}
+
+.icon-profile:before {
+  content: '\e601';
+}

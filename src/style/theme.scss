@@ -1,0 +1,18 @@
+:root {
+  // 颜色
+  --fc-1: #fff;
+}
+
+.pagination {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+}
+
+.ant-modal div[aria-hidden='true'] {
+  display: none !important;
+}
+
+.ant-select-selector {
+  font-weight: 400 !important;
+}

@@ -1,0 +1,67 @@
+const path = require('path')
+function resolve(dir) {
+  return path.join(__dirname, dir)
+}
+module.exports = {
+  // 打包路径
+  publicPath: '/',
+  // 开发环境
+  devServer: {
+    // 配置反向代理
+    // proxy: {
+    //   // 当地址中有/api的时候会触发代理机制
+    //   "/his-api": {
+    //     // 要代理的服务器地址  这里不用写 api
+    //     target: "http://192.168.1.7:7700/",
+    //     changeOrigin: true // 是否跨域
+    //   }
+    // }
+    webSocketServer: false
+  },
+  // 别名配置
+  configureWebpack: {
+    resolve: {
+      alias: {
+        component: '@/component'
+      }
+    }
+  },
+  // 链式调用
+  chainWebpack(config) {
+    // 设置 svg-sprite-loader
+    // config 为 webpack配置对象
+    // config.module 表示创建一个具名规则, 以后用来修改规则
+    config.module
+      // 规则
+      .rule('svg')
+      // 忽略
+      .exclude.add(resolve('src/assets/icons'))
+      // 结束
+      .end()
+    // config.module 表示创建一个具名规则,以后用来修改规则
+    config.module
+      // 规则
+      .rule('icons')
+      // 正则解析 .svg 格式文件
+      .test(/\.svg$/)
+      // 解析的文件
+      .include.add(resolve('src/assets/icons'))
+      // 结束
+      .end()
+      // 新增了一个解析loader
+      .use('svg-sprite-loader')
+      // 具体的loader
+      .loader('svg-sprite-loader')
+      // loader配置
+      .options({
+        symbolId: 'icon-[name]'
+      })
+      // 结束
+      .end()
+    // 配置页面标题
+    // config.plugin('html').tap(args => {
+    //   args[0].title = '国控安徽后台管理系统'
+    //   return args
+    // })
+  }
+}
